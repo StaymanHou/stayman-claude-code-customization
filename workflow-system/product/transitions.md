@@ -152,7 +152,7 @@ After any terminal-close (`feature-finalize` F19, `feature-refactor` F21, `task-
 
 When `/session-start` confirms the work classification, it settles the drive mode before proceeding:
 
-- **Claudesk line present** (`Claudesk reports the drive mode for this workspace as <mode>.`): that mode is used, **no mode pick is shown**, and one confirmation of the classification remains, naming the mode ("I'll drive the `<workflow>` workflow in **<Mode>**, the mode Claudesk reports for this workspace. Drive it?"). Incidents still run Mode 2.
+- **Claudesk line present** (`Claudesk reports the drive mode for this workspace as <mode>.`): that mode is used, **no mode pick is shown**, and the classification confirmation depends on the work. In **Autopilot/FSD with named work** (a WBS work package or milestone, a backlog pick, an active WIP/handoff, "continue") there is **no stop**: one announce line naming workflow, entry skill and mode, then drive. Otherwise (Stepping/Orchestrated, or free-text new work) one confirmation remains, naming the mode ("I'll drive the `<workflow>` workflow in **<Mode>**, the mode Claudesk reports for this workspace. Drive it?"). Incidents still run Mode 2 and keep the confirmation. (Named-work skip added 2026-12-11: 9/9 named-work confirmations were answered "Drive it"; both free-text ones were corrections. Pinned by `S44`, control `S41`.)
 - **Bare terminal:** the pick is an `AskUserQuestion` select (header `Drive mode`, **Autopilot (default)** first, then Stepping / Orchestrated / FSD; the free-text "Other" covers "no → run the entry skill manually"). When the tool is absent (`claude --print`), it falls back to the numbered menu:
 
 ```

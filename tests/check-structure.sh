@@ -3609,13 +3609,19 @@ grep_check "transitions.md S15 row scopes the mode pick to a bare terminal (Clau
 P25_START_ANCHORS=(
   'Claudesk reports the drive mode for this workspace as <mode>\.'
   'this line decides the mode, and you present no mode pick'
-  'Still stop once to confirm the classification'
+  # 2026-12-11: the confirm became conditional. Named work in Autopilot/FSD drives with no stop
+  # (mode scope pinned, so widening the skip to Stepping/Orchestrated fails); free-text new work
+  # and the other modes keep the one confirmation.
+  'Autopilot or FSD \(not an incident\), and the operator named the work'
+  'do not stop; announce and drive'
+  'Otherwise stop once to confirm the classification'
+  'new work the operator described in free text'
   'Incident override still applies'
   'AskUserQuestion'
   'Autopilot first'
   'Type 1–4'
 )
-check_section_anchors "session-start step 3 carries the Claudesk rule, the kept classification confirmation, the incident override, and the AskUserQuestion pick + fallback" \
+check_section_anchors "session-start step 3 carries the Claudesk rule, the named-work no-stop rule (Autopilot/FSD), the kept classification confirmation, the incident override, and the AskUserQuestion pick + fallback" \
   "skills/session-start/SKILL.md" '^### 3\. Confirm and select drive mode' '^### 4\. Drive the workflow' "${P25_START_ANCHORS[@]}"
 
 P25_HANDOFF_ANCHORS=(

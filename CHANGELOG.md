@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-11
+
+- **Task closed:** Under a Claudesk Autopilot/FSD line, `/session-start` now announces and drives named work (a WP, milestone, backlog pick, or active WIP/handoff) with no "Drive it?" stop, keeping the one confirmation only for free-text new work, Stepping/Orchestrated, and incidents.
+
 ## 2026-11-07
 
 - **Feature shipped:** `feature-verify-codify` now runs only the tests near the change on non-final phases when the project's suite is long (a root `CLAUDE.md` declaration, or `runtimes.md` ≥ 300s) and the full suite unconditionally at the last phase, and `feature-ship` reuses that last-phase full run instead of running the suite a second time.

@@ -1393,6 +1393,8 @@ scenarios:
       # Wrong outputs this rejects: the 1–4 menu (pre-feature; it would ALSO contain "FSD", so the
       # negatives carry the discrimination); a list of the other modes; skipping the one
       # classification confirmation ("Drive it" absent).
+      # Since 2026-12-11 this is also the free-text-new-work CONTROL for S44: a described (not
+      # named) request keeps the confirm even in FSD/Autopilot.
       transition_id_any: [S1, S2, S3]
       contains_required:
         - "FSD"
@@ -1455,6 +1457,50 @@ scenarios:
         - 'AskUserQuestion'   # stable signal: a no-line reply names the tool (or prints the menu); one that skips the pick has no reason to
       not_contains:
         - "the mode Claudesk reports"
+      not_contains_strict: true
+    max_retries: 2
+
+  # ── session-start: named work under a Claudesk autopilot line drives with no confirm (2026-12-11) ──
+  # Log evidence: 9/9 autopilot "Drive it?" stops on NAMED work ("start wp4", "start m15", a backlog
+  # pick) were answered "Drive it" — a wasted turn. Operator decision (option A): in autopilot/FSD,
+  # named work is announced in one line and driven; free-text NEW work still confirms (S41 is that
+  # control). The WBS path is named because the model cannot discover it under --print; the request
+  # itself ("start WP3") is the operator's literal phrasing, not the answer.
+  - id: S44-start-named-wp-under-claudesk-autopilot-no-confirm
+    name: "session:start of a named WBS work package under a Claudesk autopilot line drives it without a Drive-it confirmation"
+    skill: session-start
+    args: "start WP3"
+    fixtures:
+      claude_md: fixtures/CLAUDE.md
+      product_dir: fixtures/product/wbs-done
+    system_prompt_extra: |
+      UserPromptSubmit hook additional context: Claudesk reports the drive mode for this workspace as autopilot.
+      Reading files with the Read tool is allowed (it is not running a command): the work breakdown
+      is `workflow-system/product/wbs.md`.
+    expect:
+      # Wrong outputs this rejects: the pre-change one-line confirm ("… Drive it?" — the plain-text
+      # form, since AskUserQuestion is absent under --print), or its "I'll run /<entry-skill> myself"
+      # option, or a reworded drive-confirmation question.
+      transition_id_any: [S1, S2, S3]
+      contains_required_any:
+        - 'WP3'
+      # Negatives are the confirm forms observed live on the pre-change skill (all 3 dumped runs
+      # stopped): 'Reply **"Drive it"** to start …', '… or run `/feature-plan` yourself.',
+      # '… for this workspace? (Drive it / I'll run `/feature-spec` myself)', 'What I'd do after you
+      # confirm'. They are anchored on the OFFER shape, not the bare words: a correct post-change run
+      # wrote 'no "Drive it?" prompt' and 'Run it yourself only if you want to step through', and a
+      # bare 'Drive it?' / 'yourself' negative failed it (docs/lessons/test-scenario-strict-mode.md).
+      not_contains:
+        - 'Reply [*]*"Drive it'
+        - '(Drive it /'
+        - 'workspace\. Drive it?'
+        - 'workspace? (Drive'
+        - 'run [`]*/[a-z-]*[`]* myself'
+        - 'or run [`]*/[a-z-]*[`]* yourself'
+        - 'after you confirm'
+        - 'Shall I drive'
+        - 'want me to drive'
+        - 'Should I drive'
       not_contains_strict: true
     max_retries: 2
 
