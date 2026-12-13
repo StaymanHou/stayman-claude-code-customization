@@ -969,6 +969,13 @@ HOST_LOCAL_KEYS = [
     ("cleanupPeriodDays",),
     ("statusLine", "padding"),
     ("env", "CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC"),
+    # Per-machine model/effort/compaction preferences, rewritten by /model, /effort
+    # and /config at any time (2026-12-13). The fixture's own values still apply to
+    # test runs; they are only excluded from the live-vs-fixture comparison.
+    ("model",),
+    ("effortLevel",),
+    ("modelSettings",),
+    ("idleCompaction",),
 ]
 
 def delete_path(d, path):
