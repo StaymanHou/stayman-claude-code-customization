@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-13
+
+- **Task closed:** Added an AFK convention to the Session vocabulary snippet: `afk` means the operator is away with the session and machine still on, so the agent keeps working with all its own tools, prepares nothing for the absent operator, stops cleanly at the next human gate, and never treats `afk` as FSD.
+
 ## 2026-12-11
 
 - **Task closed:** Under a Claudesk Autopilot/FSD line, `/session-start` now announces and drives named work (a WP, milestone, backlog pick, or active WIP/handoff) with no "Drive it?" stop, keeping the one confirmation only for free-text new work, Stepping/Orchestrated, and incidents.

@@ -177,14 +177,24 @@ When filling a product-design gap the operator left open, load `design-priors.md
 
 ## Session vocabulary — turn vs. session boundary (GLOBAL)
 
-Like "research," the word **"pause" is overloaded across a cost spectrum**, and picking by the bare word is the failure mode. Two intents, very different costs:
+Like "research," the word **"pause" is overloaded across a cost spectrum**, and picking by the bare word is the failure mode. Three intents, very different costs:
 
 | Intent | Cost | Words the operator uses | Correct response |
 |---|---|---|---|
 | **Turn-level** | cheap, reversible, **no artifact** | bare **"pause"**, **"stop"**, **"hold"**, "pause the turn", "hold the turn", "stop for a moment", "pause now"; **the going-offline family: "I need to go", "I'll `/resume` later", "hold, I'm shutting down / disconnecting", "stop so I can `/exit`"** | Stop **immediately** so the operator can safely `/exit`. **Do NOT** invoke `/session-handoff`; write **nothing** to `.session.md`. There is deliberately **no turn-level skill** — it's a plain interrupt; the operator uses the built-in **`/resume`** to continue *this turn* when back online. |
+| **Away, keep working (AFK)** | cheap, **no artifact** — session and machine stay on | **"afk"**, "afk 3h", "I'll be away from the screen for a few hours" | Keep working alone; stop cleanly at the next human gate (AFK contract below). **Not** a drive-mode change. |
 | **Session boundary** | expensive — writes `workflow-system/state/.session.md` + a full handoff | **"hand off the session"**, "pause the session", "pause here, <X> next session", "wrap up and pause", explicit `/session-handoff` | Invoke `/session-handoff` (OUT). Restore next session with `/session-restore` (IN). |
 
 > **`/resume` ≠ `/session-restore` (the exact conflation to avoid).** `/resume` (built-in) continues the *current turn* after a turn-level HOLD; `/session-restore` restores a *written handoff* across sessions. So **"I'll /resume later" is turn-level (HOLD), NOT a handoff cue** — reading it as session-boundary intent and writing `.session.md` is a confirmed false-positive misfire.
+
+**AFK contract.** `afk` takes the operator out of the loop, not the agent's tools.
+1. **Same scope.** Keep doing everything you can do and check yourself, including heavy tools (editor, browser, GPU runs) for your **own** checks.
+2. **Prepare nothing for the operator.** Anything whose only purpose is their live attention — opening an app/editor/browser for them, `open`, setting up a review, a dev server kept up for them — waits until they're back.
+3. **Stop cleanly at a human gate** (verify-human, a decision, a spend/launch gate): close what you opened, stop idle processes, write the digest and questions, then wait. Start no new work package.
+4. **Acknowledge in 1–2 lines, no questions:** the current time, how far you expect to get, where you will stop.
+5. **On "I'm back":** the time, what happened, then set up the gate and ask.
+
+A step-scoped instruction stays scoped: "at verify-human, don't launch the editor" bars launching it *for the operator at that step*, not your own use before it (a confirmed misread). **AFK ≠ FSD:** `afk` never changes drive mode; "fsd" / "don't return control" do. Going offline ("need to go", `/exit`, shutdown, reboot) is the turn-level row, not AFK. A project's `CLAUDE.md` adds only facts an agent can't infer (e.g. "the review surface is the Unreal editor; close it when I'm away").
 
 **The two session-boundary skills** (renamed in WP5/M9 from `session-pause`//`session-resume`): **`/session-handoff`** (write the handoff) ↔ **`/session-restore`** (restore it). "restore" was chosen to avoid colliding with the built-in **`/resume`**. The cross-project analogue is **`/project-handoff`** (WP8) — the `session-`/`project-` prefix disambiguates the two handoff scopes. The learning-capture skill is **`/session-capture`** (renamed from `session-store-learning` — "store" fuzzy-collided with `/re**stor**e`).
 

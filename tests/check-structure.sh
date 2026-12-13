@@ -2195,6 +2195,48 @@ grep_check "CLAUDE.snippet.md: session-handoff guard is CONTEXTUAL, not universa
 grep_check "session-handoff SKILL.md: /resume-later is turn-level, NOT a handoff cue" "skills/session-handoff/SKILL.md" "resume\` later" 1
 grep_check "CLAUDE.snippet.md distinguishes /resume (turn-level) from /session-restore (cross-session)" "CLAUDE.snippet.md" "/resume\` ≠ \`/session-restore\`" 1
 
+# (g) AFK contract (2026-12-13). Origin: an agent told "I'll be away … at verify-human
+# don't launch the editor" read it as a blanket ban and skipped its OWN frame-rate check.
+# These pins are DELETION/MOVE sensitivity only — they prove the four load-bearing pieces
+# sit inside the Session vocabulary section; they do not test agent behaviour.
+# Section-scoped with BOTH boundaries failing CLOSED (7th mechanism): if the end heading
+# is renamed away, the awk window would run to EOF and the pins would degrade to file-wide.
+check_afk_contract() {
+  local file="$1"
+  local sec_start='^## Session vocabulary — turn vs\. session boundary'
+  local sec_end='^## CHANGELOG\.md convention'
+  local -a anchors=(
+    '^\| \*\*Away, keep working \(AFK\)\*\* \|'    # the table row (third intent)
+    'AFK ≠ FSD'                                    # afk never changes drive mode
+    'Prepare nothing for the operator'             # no staging for an absent human
+    'step-scoped instruction stays scoped'         # the over-read that started this
+  )
+  if [ ! -f "$file" ]; then
+    check "AFK contract — $file exists (precondition)" "fail" \
+      "$file does not exist; section pins cannot pass vacuously. If the snippet was renamed, update Phase 17 (g)"
+    return
+  fi
+  local ns ne
+  ns=$( (grep -cE "$sec_start" "$file" || true) | head -1 )
+  ne=$( (grep -cE "$sec_end" "$file" || true) | head -1 )
+  if [ "${ns:-0}" -ne 1 ] || [ "${ne:-0}" -ne 1 ]; then
+    check "AFK contract — section boundaries present exactly once (precondition)" "fail" \
+      "start heading count=${ns:-0}, end heading count=${ne:-0} in $file (need 1 and 1) — a renamed heading would widen or empty the window. Fix the heading or update Phase 17 (g)"
+    return
+  fi
+  local a n
+  for a in "${anchors[@]}"; do
+    n=$( (awk -v s="$sec_start" -v e="$sec_end" '$0 ~ s {f=1} $0 ~ e {f=0} f' "$file" | grep -cE "$a" || true) | head -1 )
+    if [ "${n:-0}" -ge 1 ]; then
+      check "CLAUDE.snippet.md Session vocabulary carries AFK piece /$a/" "pass"
+    else
+      check "CLAUDE.snippet.md Session vocabulary carries AFK piece /$a/" "fail" \
+        "0 matches inside the Session vocabulary section (file-wide: $( (grep -cE "$a" "$file" || true) | head -1 ))"
+    fi
+  done
+}
+check_afk_contract "CLAUDE.snippet.md"
+
 echo ""
 
 # ── Phase 18: Session-boundary exit chain modeled in the state machine ────────

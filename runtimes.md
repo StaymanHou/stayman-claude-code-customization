@@ -1,6 +1,6 @@
 ---
 shape: runtime-registry
-updated: 2026-11-07
+updated: 2026-12-13
 ---
 
 
@@ -18,9 +18,10 @@ Per-project record of last-observed wall-clock runtimes for tracked long-running
   - 4s — 2026-07-21  <!-- uninstall-sh (WP4) Phase 3 verify-codify; 40/40 PASS. Runs the real install.sh+uninstall.sh against ~9 throwaway fake-$HOME sandboxes; each install is fast (~0.4s), so the whole suite lands at ~4s. `env HOME=<sandbox>` per-call isolation (SURFACE-2026-07-21-UNINSTALL-TEST-HOME-EXPORT-HAZARD). -->
 
 ## ./tests/check-structure.sh
-- **Last:** 7s (2026-09-21)
-- **Use timeout:** 71000
+- **Last:** 11s (2026-12-13)
+- **Use timeout:** 77000
 - **History:**
+  - 11s — 2026-12-13
   - 7s — 2026-09-21
   - 6s — 2026-09-21
   - 28s — 2026-07-29 (after [Phase 21], +18 assertions)

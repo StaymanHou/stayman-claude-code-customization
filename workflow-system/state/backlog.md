@@ -635,3 +635,23 @@ Buried 2026-06-12:
 - **Suggested action:** a separate feature. Note `[Phase 21]` currently carries a **negative pin** asserting `product-arch` has no grilling pointer — that pin must be updated deliberately if this lands.
 - **Priority:** low
 - **Status:** pending
+
+## SURFACE-2026-12-13-AFK-IN-FSD-LONG-RUNS
+- **Source:** task:plan (afk-convention) — operator deferral
+- **Target level:** task (or feature if it touches drive-mode semantics)
+- **Type:** gap
+- **Summary:** The AFK contract (`CLAUDE.snippet.md` → Session vocabulary) assumes a short absence in a non-FSD session. Not covered: `afk` while the session runs in FSD, and long unattended runs where a context compaction could drop the AFK statement (candidate: a one-line AFK marker in the WIP `## Current Node`).
+- **Context:** Operator 2026-12-13: long AFK runs are not expected outside FSD, so this was deferred, not designed. AFK ≠ FSD is already settled.
+- **Suggested action:** Revisit if an FSD or overnight session shows the agent losing AFK state after a compaction, or staging work for an absent operator.
+- **Priority:** low
+- **Status:** pending
+
+## SURFACE-2026-12-13-CHECK-STRUCTURE-PHASE4-WRITES-LIVE-HOME
+- **Source:** task:verify (afk-convention)
+- **Target level:** task
+- **Type:** bug
+- **Summary:** `tests/check-structure.sh` Phase 4 runs the real `./install.sh` with the real `$HOME`, so every run re-injects the checked-out tree's `CLAUDE.snippet.md` into the live `~/.claude/CLAUDE.md` (and re-points skill symlinks). Running the suite on a stashed or older tree silently downgrades the global config every session on the machine reads.
+- **Context:** Live 2026-12-13: a baseline run with the AFK change stashed reverted `~/.claude/CLAUDE.md` to the pre-AFK snippet; caught only because task-verify diffed the installed block against the source. Same family as the `/test-assertion-review` mechanism 2 (destructive tool + un-sandboxed `HOME`).
+- **Suggested action:** run Phase 4's two `install.sh` invocations under `env HOME="$(mktemp -d)"` and assert the outer `~/.claude/CLAUDE.md` is unchanged afterwards; keep one explicit, opt-in real install outside the suite.
+- **Priority:** medium
+- **Status:** pending
